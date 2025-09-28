@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bonds and Atoms - Chemistry Lesson | Mind Forge</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #7c2d12;
+        }
+
+        .logo i {
+            background: linear-gradient(45deg, #7c2d12, #ea580c);
+            color: white;
+            padding: 8px;
+            border-radius: 8px;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: #7c2d12;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            color: #ea580c;
+        }
+
+        .back-btn {
+            background: linear-gradient(135deg, #7c2d12, #ea580c);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(124, 45, 18, 0.4);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 100px;
+            padding: 2rem 0;
+        }
+
+        .lesson-header {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+            margin-bottom: 2rem;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lesson-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="30" r="3" fill="rgba(124,45,18,0.2)"/><circle cx="80" cy="70" r="4" fill="rgba(234,88,12,0.2)"/><path d="M20 30 L80 70" stroke="rgba(124,45,18,0.3)" stroke-width="2"/><path d="M30 20 L70 80" stroke="rgba(234,88,12,0.2)" stroke-width="1.5"/><circle cx="50" cy="50" r="2" fill="rgba(124,45,18,0.3)"/></svg>');
+            animation: float 25s infinite linear;
+            opacity: 0.4;
+        }
+
+        @keyframes float {
+            0% { transform: translateX(-50px) translateY(-50px) rotate(0deg); }
+            100% { transform: translateX(-50px) translateY(-50px) rotate(360deg); }
+        }
+
+        .lesson-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .lesson-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 2;
+        }
+
+        .lesson-meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 20px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Progress Tracker */
+        .progress-tracker {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e5e7eb;
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #7c2d12, #ea580c);
+            border-radius: 5px;
+            transition: width 1s ease;
+        }
+
+        /* Lesson Content */
+        .lesson-content {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .content-section {
+            padding: 2rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .content-section:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: #1f2937;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            color: #7c2d12;
+        }
+
+        /* Video Section */
+        .video-container {
+            background: #000;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 2rem 0;
+            position: relative;
+            aspect-ratio: 16/9;
+        }
+
+        .video-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            position: relative;
+        }
+
+        .play-button {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 1rem;
+        }
+
+        .play-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+
+        .play-button i {
+            font-size: 2rem;
+            margin-left: 5px;
+        }
+
+        /* Bonding Visualizer */
+        .interactive-demo {
+            background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .bonding-visualizer {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            background: #1f2937;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 1rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .molecule-container {
+            position: relative;
+            width: 400px;
+            height: 300px;
+            margin: 0 auto;
+        }
+
+        .bonded-atom {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 10;
+        }
+
+        .bonded-atom:hover {
+            transform: scale(1.1);
+        }
+
+        .atom-sodium { 
+            background: radial-gradient(circle, #fbbf24, #f59e0b);
+            box-shadow: 0 0 20px rgba(251, 191, 36, 0.5);
+        }
+        .atom-chlorine { 
+            background: radial-gradient(circle, #10b981, #059669);
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
+        }
+        .atom-hydrogen { 
+            background: radial-gradient(circle, #6b7280, #4b5563);
+            box-shadow: 0 0 20px rgba(107, 114, 128, 0.5);
+        }
+        .atom-oxygen { 
+            background: radial-gradient(circle, #ef4444, #dc2626);
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.5);
+        }
+        .atom-carbon { 
+            background: radial-gradient(circle, #1f2937, #111827);
+            box-shadow: 0 0 20px rgba(31, 41, 55, 0.5);
+        }
+
+        .chemical-bond {
+            position: absolute;
+            background: linear-gradient(90deg, #7c2d12, #ea580c);
+            height: 4px;
+            border-radius: 2px;
+            z-index: 5;
+            animation: bondPulse 2s infinite alternate;
+        }
+
+        @keyframes bondPulse {
+            0% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+
+        .electron-transfer {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: #3b82f6;
+            border-radius: 50%;
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.8);
+            animation: transferElectron 3s infinite;
+            z-index: 15;
+        }
+
+        @keyframes transferElectron {
+            0% { transform: translateX(0) translateY(0); opacity: 1; }
+            50% { transform: translateX(30px) translateY(-10px); opacity: 0.5; }
+            100% { transform: translateX(60px) translateY(0); opacity: 1; }
+        }
+
+        /* Bond Types */
+        .bond-types-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .bond-type-card {
+            border-radius: 15px;
+            padding: 1.5rem;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .bond-type-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .bond-type-card.active {
+            border-color: #7c2d12;
+            box-shadow: 0 10px 30px rgba(124, 45, 18, 0.2);
+        }
+
+        .bond-type-card.ionic {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            border-color: #f59e0b;
+        }
+
+        .bond-type-card.covalent {
+            background: linear-gradient(135deg, #eff6ff, #dbeafe);
+            border-color: #3b82f6;
+        }
+
+        .bond-type-card.metallic {
+            background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+            border-color: #6b7280;
+        }
+
+        .bond-type-card h3 {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.4rem;
+        }
+
+        .bond-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .ionic-icon { background: linear-gradient(135deg, #f59e0b, #d97706); }
+        .covalent-icon { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+        .metallic-icon { background: linear-gradient(135deg, #6b7280, #4b5563); }
+
+        /* Lewis Structures */
+        .lewis-builder {
+            background: #1f2937;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            color: white;
+        }
+
+        .lewis-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .lewis-structure {
+            background: #374151;
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .lewis-structure:hover {
+            background: #4b5563;
+            transform: translateY(-3px);
+        }
+
+        .lewis-diagram {
+            font-family: 'Courier New', monospace;
+            font-size: 1.2rem;
+            line-height: 1.4;
+            background: #1f2937;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border: 2px solid #4b5563;
+        }
+
+        /* Molecular Geometry */
+        .geometry-showcase {
+            background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .geometry-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .geometry-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+
+        .geometry-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .geometry-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #0369a1;
+        }
+
+        /* Real-world Applications */
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .example-item {
+            background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .example-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.2);
+        }
+
+        .example-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #059669;
+        }
+
+        .example-title {
+            font-weight: bold;
+            color: #065f46;
+            margin-bottom: 0.5rem;
+        }
+
+        .example-desc {
+            color: #047857;
+            font-size: 0.9rem;
+        }
+
+        /* Quiz Section */
+        .quiz-section {
+            background: linear-gradient(135deg, #f0f9ff, #dbeafe);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .quiz-question {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .question-title {
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: #1f2937;
+        }
+
+        .quiz-options {
+            display: grid;
+            gap: 10px;
+        }
+
+        .quiz-option {
+            background: #f9fafb;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 12px 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quiz-option:hover {
+            background: #f3f4f6;
+            border-color: #7c2d12;
+        }
+
+        .quiz-option.selected {
+            background: #fef7cd;
+            border-color: #7c2d12;
+        }
+
+        .quiz-option.correct {
+            background: #dcfce7;
+            border-color: #16a34a;
+            color: #15803d;
+        }
+
+        .quiz-option.incorrect {
+            background: #fef2f2;
+            border-color: #dc2626;
+            color: #dc2626;
+        }
+
+        .submit-quiz, .next-lesson {
+            background: linear-gradient(135deg, #7c2d12, #ea580c);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-top: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .submit-quiz:hover, .next-lesson:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(124, 45, 18, 0.4);
+        }
+
+        .quiz-result {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+            text-align: center;
+            display: none;
+        }
+
+        .quiz-result.show {
+            display: block;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            color: white;
+        }
+
+        .btn-ionic { background: #f59e0b; }
+        .btn-covalent { background: #3b82f6; }
+        .btn-metallic { background: #6b7280; }
+        .btn-water { background: #0ea5e9; }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .lesson-header h1 {
+                font-size: 2rem;
+            }
+
+            .lesson-meta {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .bond-types-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .examples-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+
+            .nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .molecule-container {
+                width: 300px;
+                height: 250px;
+            }
+        }
+
+        /* Animation Classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .slide-in-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            animation: slideInLeft 0.8s ease-out forwards;
+        }
+
+        @keyframes slideInLeft {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo">
+                    <i class="fas fa-link"></i>
+                    Mind Forge
+                </div>
+                <div class="breadcrumb">
+                    <a href="#" onclick="history.back()">Dashboard</a>
+                    <i class="fas fa-chevron-right"></i>
+                    <a href="#" onclick="history.back()">Chemistry</a>
+                    <i class="fas fa-chevron-right"></i>
+                    <span>Bonds and Atoms</span>
+                </div>
+                <a href="#" onclick="history.back()" class="back-btn">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Courses
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content" id="bonds-lesson">
+        <div class="container">
+            
+            <!-- Lesson Header -->
+            <div class="lesson-header fade-in">
+                <h1>Bonds and Atoms</h1>
+                <p>Discover how atoms connect through chemical bonds to create the molecular world around us</p>
+                <div class="lesson-meta">
+                    <div class="meta-item">
+                        <i class="fas fa-clock"></i>
+                        <span>60 minutes</span>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fas fa-user-graduate"></i>
+                        <span>Intermediate</span>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fas fa-link"></i>
+                        <span>Chemistry</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Tracker -->
+            <div class="progress-tracker fade-in">
+                <h3><i class="fas fa-chart-line"></i> Lesson Progress</h3>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressBar" style="width: 0%"></div>
+                </div>
+                <p id="progressText">Ready to explore how atoms connect!</p>
+            </div>
+
+            <!-- Lesson Content -->
+            <div class="lesson-content slide-in-left">
+                
+                <!-- Introduction Video -->
+               <div class="content-section">
+  <h2 class="section-title">
+    <i class="fas fa-play-circle"></i>
+    Introduction Video
+  </h2>
+  <div class="video-container">
+    <!-- Placeholder -->
+    <div class="video-placeholder" onclick="playVideo()">
+      <div class="play-button">
+        <i class="fas fa-play"></i>
+      </div>
+      <h3>The Connection Between Atoms</h3>
+      <p>Click to explore how atoms form bonds to create molecules</p>
+    </div>
+
+    <!-- YouTube iframe with your link -->
+    <iframe
+      id="youtubeVideo"
+      width="640"
+      height="360"
+      src="https://www.youtube.com/embed/NgD9yHSJ29I"
+      title="Introduction Video"
+      frameborder="0"
+      allow="autoplay; encrypted-media"
+      allowfullscreen
+      style="display:none; border-radius:12px;">
+    </iframe>
+  </div>
+  <p style="margin-top: 1rem; color: #6b7280; font-style: italic;">
+    This video shows how individual atoms join together through chemical bonds to form compounds.
+  </p>
+</div>
+
+<script>
+  function playVideo() {
+    document.querySelector('.video-placeholder').style.display = 'none';
+    const iframe = document.getElementById('youtubeVideo');
+    iframe.style.display = 'block';
+    iframe.src += "?autoplay=1"; // makes it start automatically
+  }
+</script>
+
+                <!-- What are Chemical Bonds? -->
+                <div class="content-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-question-circle"></i>
+                        What are Chemical Bonds?
+                    </h2>
+                    <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 1.5rem;">
+                        <strong>Chemical bonds</strong> are the attractive forces that hold atoms together in molecules and compounds. 
+                        These bonds form when atoms share, transfer, or redistribute electrons to achieve more stable electron 
+                        configurations. Understanding chemical bonds explains how elements combine to form everything from 
+                        water molecules to complex proteins.
+                    </p>
+                    
+                    <div class="interactive-demo">
+                        <h3 style="margin-bottom: 1rem;">Interactive Bonding Simulation</h3>
+                        <div class="bonding-visualizer">
+                            <div class="molecule-container" id="moleculeContainer">
+                                <!-- Default: NaCl ionic bond -->
+                                <div class="bonded-atom atom-sodium" style="top: 50%; left: 25%; transform: translate(-50%, -50%);">Na+</div>
+                                <div class="bonded-atom atom-chlorine" style="top: 50%; right: 25%; transform: translate(50%, -50%);">Cl-</div>
+                                <div class="chemical-bond" style="top: 50%; left: 37.5%; width: 25%; transform: translateY(-50%);"></div>
+                                <div class="electron-transfer" style="top: 45%; left: 30%;"></div>
+                            </div>
+                        </div>
+                        <div class="controls">
+                            <button class="btn btn-ionic" onclick="showBond('ionic')">Ionic: NaCl</button>
+                            <button class="btn btn-covalent" onclick="showBond('covalent')">Covalent: H₂O</button>
+                            <button class="btn btn-metallic" onclick="showBond('metallic')">Metallic: Cu</button>
+                            <button class="btn btn-water" onclick="showBond('polar')">Polar: HCl</button>
+                        </div>
+                        <p style="color: #6b7280; margin-top: 1rem;">
+                            Switch between bond types to see how atoms connect differently in various molecules.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Types of Chemical Bonds -->
+                <div class="content-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-sitemap"></i>
+                        Types of Chemical Bonds
+                    </h2>
+                    <div class="bond-types-grid">
+                        <div class="bond-type-card ionic" onclick="selectBondType('ionic')">
+                            <h3>
+                                <div class="bond-icon ionic-icon">⇄</div>
+                                Ionic Bonds
+                            </h3>
+                            <p style="margin-bottom: 1rem;">
+                                Form between metals and non-metals through electron transfer. One atom loses electrons 
+                                (becomes a cation) while another gains electrons (becomes an anion). The oppositely 
+                                charged ions attract each other.
+                            </p>
+                            <div style="background: rgba(245, 158, 11, 0.1); padding: 15px; border-radius: 10px;">
+                                <strong style="color: #d97706;">Characteristics:</strong><br>
+                                • High melting/boiling points<br>
+                                • Conduct electricity when dissolved<br>
+                                • Often soluble in water<br>
+                                • Form crystal lattices
+                            </div>
+                        </div>
+                        <div class="bond-type-card covalent" onclick="selectBondType('covalent')">
+                            <h3>
+                                <div class="bond-icon covalent-icon">∞</div>
+                                Covalent Bonds
+                            </h3>
+                            <p style="margin-bottom: 1rem;">
+                                Form between non-metals through electron sharing. Atoms share pairs of electrons 
+                                to achieve stable electron configurations. Can be single, double, or triple bonds 
+                                depending on shared electron pairs.
+                            </p>
+                            <div style="background: rgba(59, 130, 246, 0.1); padding: 15px; border-radius: 10px;">
+                                <strong style="color: #2563eb;">Characteristics:</strong><br>
+                                • Lower melting/boiling points<br>
+                                • Poor electrical conductors<br>
+                                • Can be polar or nonpolar<br>
+                                • Form discrete molecules
+                            </div>
+                        </div>
+                        <div class="bond-type-card metallic" onclick="selectBondType('metallic')">
+                            <h3>
+                                <div class="bond-icon metallic-icon">≈</div>
+                                Metallic Bonds
+                            </h3>
+                            <p style="margin-bottom: 1rem;">
+                                Form between metal atoms through a "sea of electrons." Valence electrons move freely 
+                                throughout the metal structure, creating a strong but flexible bond that explains 
+                                metallic properties.
+                            </p>
+                            <div style="background: rgba(107, 114, 128, 0.1); padding: 15px; border-radius: 10px;">
+                                <strong style="color: #4b5563;">Characteristics:</strong><br>
+                                • Excellent electrical conductivity<br>
+                                • Malleable and ductile<br>
+                                • Metallic luster<br>
+                                • Wide range of melting points
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lewis Structures -->
+                <div class="content-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-project-diagram"></i>
+                        Lewis Structures
+                    </h2>
+                    <p style="margin-bottom: 2rem; font-size: 1.1rem; line-height: 1.8;">
+                        <strong>Lewis structures</strong> are diagrams that show how electrons are arranged in molecules. 
+                        They help predict molecular geometry, bond types, and chemical properties by showing valence 
+                        electrons as dots and bonds as lines.
+                    </p>
+
+                    <div class="lewis-builder">
+                        <h3 style="margin-bottom: 1rem; color: #e5e7eb;">Common Lewis Structures</h3>
+                        <div class="lewis-grid">
+                            <div class="lewis-structure" onclick="showLewisInfo('water')">
+                                <h4 style="color: #60a5fa; margin-bottom: 1rem;">Water (H₂O)</h4>
+                                <div class="lewis-diagram">
+                                    H—O—H<br>
+                                    &nbsp;&nbsp;&nbsp;| |<br>
+                                    &nbsp;&nbsp;&nbsp;: :
+                                </div>
+                                <p style="color: #d1d5db; font-size: 0.9rem;">Bent geometry, polar molecule</p>
+                            </div>
+                            <div class="lewis-structure" onclick="showLewisInfo('methane')">
+                                <h4 style="color: #60a5fa; margin-bottom: 1rem;">Methane (CH₄)</h4>
+                                <div class="lewis-diagram">
+                                    &nbsp;&nbsp;&nbsp;H<br>
+                                    &nbsp;&nbsp;&nbsp;|<br>
+                                    H—C—H<br>
+                                    &nbsp;&nbsp;&nbsp;|<br>
+                                    &nbsp;&nbsp;&nbsp;H
+                                </div>
+                                <p style="color: #d1d5db; font-size: 0.9rem;">Tetrahedral geometry</p>
+                            </div>
+                            <div class="lewis-structure" onclick="showLewisInfo('ammonia')">
+                                <h4 style="color: #60a5fa; margin-bottom: 1rem;">Ammonia (NH₃)</h4>
+                                <div class="lewis-diagram">
+                                    &nbsp;&nbsp;:&nbsp;<br>
+                                    &nbsp;&nbsp;|&nbsp;<br>
+                                    H—N—H<br>
+                                    &nbsp;&nbsp;&nbsp;|<br>
+                                    &nbsp;&nbsp;&nbsp;H
+                                </div>
+                                <p style="color: #d1d5db; font-size: 0.9rem;">Trigonal pyramidal</p>
+                            </div>
+                            <div class="lewis-structure" onclick="showLewisInfo('carbon_dioxide')">
+                                <h4 style="color: #60a5fa; margin-bottom: 1rem;">Carbon Dioxide (CO₂)</h4>
+                                <div class="lewis-diagram">
+                                    O=C=O
+                                </div>
+                                <p style="color: #d1d5db; font-size: 0.9rem;">Linear geometry</p>
+                            </div>
+                        </div>
+                        <div id="lewisInfo" style="background: #374151; border-radius: 10px; padding: 1rem; margin-top: 2rem; display: none;">
+                            <p id="lewisText" style="color: #e5e7eb;"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Molecular Geometry -->
+                <div class="content-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-shapes"></i>
+                        Molecular Geometry
+                    </h2>
+                    <p style="margin-bottom: 2rem; font-size: 1.1rem; line-height: 1.8;">
+                        The three-dimensional shape of molecules affects their properties and behavior. Molecular geometry 
+                        is determined by electron pair repulsion - electrons arrange themselves to minimize repulsion.
+                    </p>
+
+                    <div class="geometry-showcase">
+                        <h3 style="margin-bottom: 1rem; color: #0369a1;">Common Molecular Shapes</h3>
+                        <div class="geometry-grid">
+                            <div class="geometry-card">
+                                <div class="geometry-icon">●</div>
+                                <h4 style="color: #0369a1;">Linear</h4>
+                                <p style="color: #075985;">CO₂, HCl</p>
+                                <p style="font-size: 0.9rem; color: #0c4a6e;">180° bond angle</p>
+                            </div>
+                            <div class="geometry-card">
+                                <div class="geometry-icon">△</div>
+                                <h4 style="color: #0369a1;">Trigonal Planar</h4>
+                                <p style="color: #075985;">BF₃, SO₃</p>
+                                <p style="font-size: 0.9rem; color: #0c4a6e;">120° bond angles</p>
+                            </div>
+                            <div class="geometry-card">
+                                <div class="geometry-icon">⬢</div>
+                                <h4 style="color: #0369a1;">Tetrahedral</h4>
+                                <p style="color: #075985;">CH₄, NH₄⁺</p>
+                                <p style="font-size: 0.9rem; color: #0c4a6e;">109.5° bond angles</p>
+                            </div>
+                            <div class="geometry-card">
+                                <div class="geometry-icon">∧</div>
+                                <h4 style="color: #0369a1;">Bent</h4>
+                                <p style="color: #075985;">H₂O, SO₂</p>
+                                <p style="font-size: 0.9rem; color: #0c4a6e;">104.5° in water</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Real-World Applications -->
+                <div class="content-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-globe-americas"></i>
+                        Real-World Applications
+                    </h2>
+                    <div class="examples-grid">
+                        <div class="example-item">
+                            <div class="example-icon">💊</div>
+                            <div class="example-title">Drug Design</div>
+                            <div class="example-desc">Understanding molecular shapes helps design drugs that fit specific receptor sites in the body.</div>
+                        </div>
+                        <div class="example-item">
+                            <div class="example-icon">🏗️</div>
+                            <div class="example-title">Materials Engineering</div>
+                            <div class="example-desc">Different bond types create materials with specific properties like strength, flexibility, or conductivity.</div>
+                        </div>
+                        <div class="example-item">
+                            <div class="example-icon">🔬</div>
+                            <div class="example-title">Biochemistry</div>
+                            <div class="example-desc">Protein folding and enzyme function depend on specific molecular geometries and bond interactions.</div>
+                        </div>
+                        <div class="example-item">
+                            <div class="example-icon">⚡</div>
+                            <div class="example-title">Electronics</div>
+                            <div class="example-desc">Metallic bonds enable electrical conductivity in wires and electronic components.</div>
+                        </div>
+                        <div class="example-item">
+                            <div class="example-icon">🧪</div>
+                            <div class="example-title">Chemical Synthesis</div>
+                            <div class="example-desc">Predicting bond formation helps chemists design new compounds and optimize reactions.</div>
+                        </div>
+                        <div class="example-item">
+                            <div class="example-icon">🌊</div>
+                            <div class="example-title">Water Properties</div>
+                            <div class="example-desc">Water's unique properties like high boiling point and polarity result from hydrogen bonding.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Quiz -->
+                <div class="content-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-question"></i>
+                        Knowledge Check
+                    </h2>
+                    <div class="quiz-section">
+                        <div class="quiz-question">
+                            <div class="question-title">1. What type of bond forms between sodium (Na) and chlorine (Cl)?</div>
+                            <div class="quiz-options">
+                                <div class="quiz-option" onclick="selectOption(this, true)">
+                                    <span>A)</span> Ionic bond
+                                </div>
+                                <div class="quiz-option" onclick="selectOption(this, false)">
+                                    <span>B)</span> Covalent bond
+                                </div>
+                                <div class="quiz-option" onclick="selectOption(this, false)">
+                                    <span>C)</span> Metallic bond
+                                </div>
+                                <div class="quiz-option" onclick="selectOption(this, false)">
+                                    <span>D)</span> Hydrogen bond
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="quiz-question">
+                            <div class="question-title">2. In a water molecule (H₂O), electrons are:</div>
+                            <div class="quiz-options">
+                                <div class="quiz-option" onclick="selectOption(this, false)">
+                                    <span>A)</span> Transferred from hydrogen to oxygen
+                                </div>
+                                <div class="quiz-option" onclick="selectOption(this, true)">
+                                    <span>B)</span> Shared between hydrogen and oxygen atoms
+                                </div>
+                                <div class="quiz-option" onclick="selectOption(this, false)">
+                                    <span>C)</span> Moving freely throughout the molecule
+                                </div>
+                                <div class="quiz-option" onclick="selectOption(this, false)">
+                                    <span>D)</span> Only around the oxygen atom
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="quiz-question">
+                            <div class="question-title">3. What is the molecular geometry of methane (CH₄)?</div>
+                            <div class="quiz-options">
+                                <div class="quiz-option" onclick="selectOption(this, false)">
+                                    <span>A)</span> Linear
+                                </div>
+                                <div class="quiz-option" onclick="selectOption(this, false)">
+                                    <span>B)</span> Bent
+                                </div>
+                                <div class="quiz-option" onclick="selectOption(this, true)">
+                                    <span>C)</span> Tetrahedral
+                                </div>
+                                <div class="quiz-option" onclick="selectOption(this, false)">
+                                    <span>D)</span> Trigonal planar
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="quiz-question">
+                            <div class="question-title">4. Which bond type explains why metals conduct electricity?</div>
+                            <div class="quiz-options">
+                                <div class="quiz-option" onclick="selectOption(this, false)">
+                                    <span>A)</span> Ionic bonds
+                                </div>
+                                <div class="quiz-option" onclick="selectOption(this, false)">
+                                    <span>B)</span> Covalent bonds
+                                </div>
+                                <div class="quiz-option" onclick="selectOption(this, true)">
+                                    <span>C)</span> Metallic bonds
+                                </div>
+                                <div class="quiz-option" onclick="selectOption(this, false)">
+                                    <span>D)</span> Hydrogen bonds
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="quiz-question">
+                            <div class="question-title">5. Lewis structures show:</div>
+                            <div class="quiz-options">
+                                <div class="quiz-option" onclick="selectOption(this, false)">
+                                    <span>A)</span> Only the nucleus of atoms
+                                </div>
+                                <div class="quiz-option" onclick="selectOption(this, true)">
+                                    <span>B)</span> Valence electrons and bonding patterns
+                                </div>
+                                <div class="quiz-option" onclick="selectOption(this, false)">
+                                    <span>C)</span> The mass of molecules
+                                </div>
+                                <div class="quiz-option" onclick="selectOption(this, false)">
+                                    <span>D)</span> Nuclear composition
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="submit-quiz" onclick="submitQuiz()">Submit Quiz</button>
+                        
+                        <div class="quiz-result" id="quizResult">
+                            <h3 id="resultTitle"></h3>
+                            <p id="resultMessage"></p>
+                            <div id="resultScore"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Summary -->
+                <div class="content-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-check-circle"></i>
+                        Lesson Summary
+                    </h2>
+                    <div style="background: #fef7cd; border-left: 4px solid #f59e0b; padding: 2rem; border-radius: 10px;">
+                        <h3 style="color: #92400e; margin-bottom: 1rem;">What you've learned:</h3>
+                        <ul style="color: #78350f; line-height: 1.8; padding-left: 1.5rem;">
+                            <li>Chemical bonds hold atoms together through electron interactions</li>
+                            <li>Ionic bonds form through electron transfer between metals and non-metals</li>
+                            <li>Covalent bonds form through electron sharing between non-metals</li>
+                            <li>Metallic bonds create a "sea of electrons" in metals</li>
+                            <li>Lewis structures visualize electron arrangements in molecules</li>
+                            <li>Molecular geometry affects chemical and physical properties</li>
+                            <li>Understanding bonds is crucial for drug design and materials science</li>
+                        </ul>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 2rem;">
+                        <button class="next-lesson" onclick="completeLesson()">
+                            <i class="fas fa-trophy"></i>
+                            Complete Lesson
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let currentProgress = 0;
+        let quizCompleted = false;
+        let videoWatched = false;
+        let selectedAnswers = {};
+        let quizSubmitted = false;
+        let currentBondType = 'ionic';
+
+        // Progress tracking
+        function updateProgress(increment = 7) {
+            currentProgress = Math.min(currentProgress + increment, 100);
+            const progressBar = document.getElementById('progressBar');
+            const progressText = document.getElementById('progressText');
+            
+            progressBar.style.width = currentProgress + '%';
+            
+            if (currentProgress <= 15) {
+                progressText.textContent = 'Beginning your bonding journey';
+            } else if (currentProgress <= 35) {
+                progressText.textContent = 'Understanding different bond types';
+            } else if (currentProgress <= 55) {
+                progressText.textContent = 'Exploring molecular structures';
+            } else if (currentProgress <= 75) {
+                progressText.textContent = 'Learning about molecular geometry';
+            } else if (currentProgress < 100) {
+                progressText.textContent = 'Nearly mastered chemical bonding!';
+            } else {
+                progressText.textContent = 'Chemical bonding mastery achieved! 🔗';
+                progressText.style.color = '#10b981';
+                progressText.style.fontWeight = 'bold';
+            }
+        }
+
+        // Video interaction
+        function playVideo() {
+            const videoPlaceholder = document.querySelector('.video-placeholder');
+            videoPlaceholder.innerHTML = `
+                <div style="color: white; text-align: center; padding: 2rem;">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🔗</div>
+                    <h3>Video Playing...</h3>
+                    <p>Exploring how atoms form chemical bonds</p>
+                    <div style="margin-top: 2rem;">
+                        <button onclick="videoCompleted()" style="background: rgba(255,255,255,0.2); color: white; border: none; padding: 10px 20px; border-radius: 20px; cursor: pointer;">
+                            Mark as Watched
+                        </button>
+                    </div>
+                </div>
+            `;
+            updateProgress(12);
+        }
+
+        function videoCompleted() {
+            if (!videoWatched) {
+                videoWatched = true;
+                updateProgress(8);
+                showNotification('Video completed! Ready to explore chemical bonds! 🔗', 'success');
+            }
+        }
+
+        // Bond visualization
+        function showBond(type) {
+            currentBondType = type;
+            const container = document.getElementById('moleculeContainer');
+            
+            container.innerHTML = '';
+            
+            if (type === 'ionic') {
+                container.innerHTML = `
+                    <div class="bonded-atom atom-sodium" style="top: 50%; left: 25%; transform: translate(-50%, -50%);">Na+</div>
+                    <div class="bonded-atom atom-chlorine" style="top: 50%; right: 25%; transform: translate(50%, -50%);">Cl-</div>
+                    <div class="chemical-bond" style="top: 50%; left: 37.5%; width: 25%; transform: translateY(-50%);"></div>
+                    <div class="electron-transfer" style="top: 45%; left: 30%;"></div>
+                `;
+            } else if (type === 'covalent') {
+                container.innerHTML = `
+                    <div class="bonded-atom atom-hydrogen" style="top: 30%; left: 15%; transform: translate(-50%, -50%);">H</div>
+                    <div class="bonded-atom atom-oxygen" style="top: 50%; left: 50%; transform: translate(-50%, -50%);">O</div>
+                    <div class="bonded-atom atom-hydrogen" style="top: 70%; left: 15%; transform: translate(-50%, -50%);">H</div>
+                    <div class="chemical-bond" style="top: 40%; left: 25%; width: 20%; transform: translateY(-50%) rotate(45deg);"></div>
+                    <div class="chemical-bond" style="top: 60%; left: 25%; width: 20%; transform: translateY(-50%) rotate(-45deg);"></div>
+                `;
+            } else if (type === 'metallic') {
+                container.innerHTML = `
+                    <div class="bonded-atom" style="top: 30%; left: 20%; transform: translate(-50%, -50%); background: radial-gradient(circle, #f59e0b, #d97706);">Cu</div>
+                    <div class="bonded-atom" style="top: 30%; left: 50%; transform: translate(-50%, -50%); background: radial-gradient(circle, #f59e0b, #d97706);">Cu</div>
+                    <div class="bonded-atom" style="top: 30%; left: 80%; transform: translate(-50%, -50%); background: radial-gradient(circle, #f59e0b, #d97706);">Cu</div>
+                    <div class="bonded-atom" style="top: 70%; left: 20%; transform: translate(-50%, -50%); background: radial-gradient(circle, #f59e0b, #d97706);">Cu</div>
+                    <div class="bonded-atom" style="top: 70%; left: 50%; transform: translate(-50%, -50%); background: radial-gradient(circle, #f59e0b, #d97706);">Cu</div>
+                    <div class="bonded-atom" style="top: 70%; left: 80%; transform: translate(-50%, -50%); background: radial-gradient(circle, #f59e0b, #d97706);">Cu</div>
+                `;
+            } else if (type === 'polar') {
+                container.innerHTML = `
+                    <div class="bonded-atom atom-hydrogen" style="top: 50%; left: 25%; transform: translate(-50%, -50%);">H</div>
+                    <div class="bonded-atom atom-chlorine" style="top: 50%; right: 25%; transform: translate(50%, -50%);">Cl</div>
+                    <div class="chemical-bond" style="top: 50%; left: 37.5%; width: 25%; transform: translateY(-50%);"></div>
+                    <div style="position: absolute; top: 40%; left: 20%; color: #3b82f6; font-weight: bold;">δ+</div>
+                    <div style="position: absolute; top: 40%; right: 20%; color: #ef4444; font-weight: bold;">δ-</div>
+                `;
+            }
+            
+            updateProgress(5);
+        }
+
+        // Bond type selection
+        function selectBondType(type) {
+            document.querySelectorAll('.bond-type-card').forEach(card => card.classList.remove('active'));
+            document.querySelector(`.bond-type-card.${type}`).classList.add('active');
+            updateProgress(4);
+        }
+
+        // Lewis structure information
+        function showLewisInfo(molecule) {
+            const infoDiv = document.getElementById('lewisInfo');
+            const textP = document.getElementById('lewisText');
+            
+            const info = {
+                water: 'Water (H₂O) has a bent molecular geometry due to two lone pairs on oxygen. The O-H bonds are polar, making water a polar molecule with unique properties.',
+                methane: 'Methane (CH₄) has a tetrahedral geometry with all bond angles at 109.5°. The C-H bonds are nearly nonpolar, making methane a nonpolar molecule.',
+                ammonia: 'Ammonia (NH₃) has a trigonal pyramidal shape due to one lone pair on nitrogen. This geometry makes ammonia a polar molecule and a good base.',
+                carbon_dioxide: 'Carbon dioxide (CO₂) is linear with double bonds between carbon and each oxygen. Despite polar C=O bonds, CO₂ is nonpolar due to symmetry.'
+            };
+            
+            textP.textContent = info[molecule];
+            infoDiv.style.display = 'block';
+            updateProgress(4);
+        }
+
+        // Quiz functionality
+        function selectOption(optionElement, isCorrect) {
+            if (quizSubmitted) return;
+
+            const questionElement = optionElement.closest('.quiz-question');
+            const questionIndex = Array.from(document.querySelectorAll('.quiz-question')).indexOf(questionElement);
+            
+            // Remove previous selections in this question
+            questionElement.querySelectorAll('.quiz-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            
+            // Mark current selection
+            optionElement.classList.add('selected');
+            selectedAnswers[questionIndex] = { element: optionElement, correct: isCorrect };
+            
+            updateProgress(3);
+        }
+
+        function submitQuiz() {
+            if (quizSubmitted) return;
+
+            const totalQuestions = document.querySelectorAll('.quiz-question').length;
+            const answeredQuestions = Object.keys(selectedAnswers).length;
+            
+            if (answeredQuestions < totalQuestions) {
+                showNotification('Please answer all questions before submitting!', 'warning');
+                return;
+            }
+
+            quizSubmitted = true;
+            let correctCount = 0;
+
+            // Show correct/incorrect answers
+            Object.keys(selectedAnswers).forEach(questionIndex => {
+                const answer = selectedAnswers[questionIndex];
+                const questionElement = document.querySelectorAll('.quiz-question')[questionIndex];
+                
+                questionElement.querySelectorAll('.quiz-option').forEach(opt => {
+                    opt.style.pointerEvents = 'none';
+                    // Show correct answers
+                    if (opt.onclick && opt.onclick.toString().includes('true')) {
+                        opt.classList.add('correct');
+                    }
+                });
+
+                if (answer.correct) {
+                    correctCount++;
+                    answer.element.classList.add('correct');
+                } else {
+                    answer.element.classList.add('incorrect');
+                }
+            });
+
+            // Show results
+            const resultDiv = document.getElementById('quizResult');
+            const resultTitle = document.getElementById('resultTitle');
+            const resultMessage = document.getElementById('resultMessage');
+            const resultScore = document.getElementById('resultScore');
+
+            const percentage = Math.round((correctCount / totalQuestions) * 100);
+            
+            resultTitle.textContent = `Quiz Complete!`;
+            resultScore.innerHTML = `<div style="font-size: 2rem; font-weight: bold; color: ${percentage >= 70 ? '#10b981' : '#ef4444'}; margin: 1rem 0;">${correctCount}/${totalQuestions} (${percentage}%)</div>`;
+            
+            if (percentage >= 90) {
+                resultMessage.textContent = 'Outstanding! You have mastered chemical bonding concepts!';
+                resultTitle.style.color = '#10b981';
+            } else if (percentage >= 70) {
+                resultMessage.textContent = 'Great work! You understand how atoms form bonds well.';
+                resultTitle.style.color = '#059669';
+            } else {
+                resultMessage.textContent = 'Keep studying! Review bond types and molecular structures.';
+                resultTitle.style.color = '#dc2626';
+            }
+
+            resultDiv.classList.add('show');
+            updateProgress(15);
+            quizCompleted = true;
+        }
+
+        function completeLesson() {
+            if (!quizCompleted) {
+                showNotification('Please complete the quiz before finishing the lesson!', 'warning');
+                return;
+            }
+
+            updateProgress(10);
+            showNotification('Excellent! You have completed Bonds and Atoms!', 'success');
+            
+            // Simulate saving progress
+            setTimeout(() => {
+                alert('Lesson progress saved! You\'re ready for advanced chemistry topics like molecular interactions and reaction mechanisms.');
+            }, 1000);
+        }
+
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: ${type === 'success' ? '#10b981' : type === 'warning' ? '#f59e0b' : '#ef4444'};
+                color: white;
+                padding: 1rem 2rem;
+                border-radius: 10px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+                z-index: 10000;
+                animation: slideIn 0.3s ease-out;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease-in forwards';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 4000);
+        }
+
+        // Add CSS for notification animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Intersection Observer for scroll-triggered animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationDelay = '0.2s';
+                    entry.target.style.animationFillMode = 'both';
+                    updateProgress(2);
+                }
+            });
+        }, { threshold: 0.2 });
+
+        // Observe all content sections
+        document.querySelectorAll('.content-section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Initialize
+        updateProgress(5);
+        showBond('ionic');
+        
+        // Handle direct link access
+        if (window.location.hash === '#bonds-lesson' || window.location.pathname.includes('bonds')) {
+            updateProgress(5);
+            showNotification('Welcome to Bonds and Atoms! Ready to explore chemical connections?', 'success');
+        }
+    </script>
+</body>
+</html>

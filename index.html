@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LearnQuiz - Learn, Practice, Excel</title>
+    <title>Mind forge - Learn, Practice, Excel</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <style>
         * {
@@ -470,21 +470,23 @@
             <nav class="nav">
                 <div class="logo">
                     <i class="fas fa-graduation-cap"></i>
-                    LearnQuiz
+                    Mind forge
                 </div>
                 <ul class="nav-links">
                     <li><a href="#" onclick="showPage('dashboard')">Dashboard</a></li>
                     <li><a href="#" onclick="showPage('courses')">Courses</a></li>
-                    <li><a href="#" onclick="showPage('achievements')">Achievements</a></li>
+                    <li><a href="ie.html" target="_blank">Achievements</a></li>
                     <li><a href="policy.html" target="_blank">Policy</a></li>
+                     <li><a href="que.html">Query</a></li> 
 
 
                 </ul>
-                <div class="user-profile">
-                    <img src="https://via.placeholder.com/32x32/6366f1/ffffff?text=JD" alt="User">
-                    <span>Shan</span>
-                    <i class="fas fa-chevron-down"></i>
-                </div>
+              <div>
+    <a href="login.html" class="btn" style="padding: 8px 16px; border-radius: 20px;">
+        <i class="fas fa-sign-in-alt"></i> Login
+    </a>
+</div>
+
             </nav>
         </div>
     </header>
@@ -723,56 +725,82 @@
 
     <div class="achievements">
 
-      <!-- Biology -->
-      <div class="achievement unlocked">
-        <i class="fas fa-leaf"></i>
-        <div class="title">Biology</div>
-        <div class="desc">8 lessons available</div>
-      </div>
+     <!-- Biology -->
+<div class="achievement unlocked">
+  <i class="fas fa-leaf"></i>
+  <div class="title">Biology</div>
+  <div class="desc">8 lessons available</div>
+  <ul style="margin-top:10px; list-style:none; padding:0;">
+    <li>
+      <a href="he.html" style="color:#6366f1; font-weight:bold; text-decoration:none;">
+        Heredity and Evolution
+      </a>
+    </li>
+    <li>
+      <a href="csf.html" style="color:#6366f1; font-weight:bold; text-decoration:none;">
+        Cell Structure and Functions
+      </a>
+    </li>
+  </ul>
+</div>
 
-      <!-- Mathematics with subtopics -->
-      <div class="achievement unlocked">
-        <i class="fas fa-atom"></i>
-        <div class="title">Mathematics</div>
-        <div class="desc">10 lessons available</div>
-        <ul style="margin-top:10px; list-style:none; padding:0;">
-          <li>
-            <a href="calc.html" style="color:#6366f1; font-weight:bold; text-decoration:none;">
-              Calculus
-            </a>
-          </li>
-          <li>
-            <a href="alg.html" style="color:#6366f1; font-weight:bold; text-decoration:none;">
-              Algebra
-            </a>
-          </li>
-        </ul>
-      </div>
+<!-- Mathematics with subtopics -->
+<div class="achievement unlocked">
+  <i class="fas fa-atom"></i>
+  <div class="title">Mathematics</div>
+  <div class="desc">10 lessons available</div>
+  <ul style="margin-top:10px; list-style:none; padding:0;">
+    <li>
+      <a href="calc.html" style="color:#6366f1; font-weight:bold; text-decoration:none;">
+        Calculus
+      </a>
+    </li>
+    <li>
+      <a href="alg.html" style="color:#6366f1; font-weight:bold; text-decoration:none;">
+        Algebra
+      </a>
+    </li>
+  </ul>
+</div>
 
-      <!-- Chemistry -->
-      <div class="achievement">
-        <i class="fas fa-flask"></i>
-        <div class="title">Chemistry</div>
-        <div class="desc">12 lessons available</div>
-      </div>
+<!-- Chemistry -->
+<div class="achievement">
+  <i class="fas fa-flask"></i>
+  <div class="title">Chemistry</div>
+  <div class="desc">12 lessons available</div>
+  <ul style="margin-top:10px; list-style:none; padding:0;">
+    <li>
+      <a href="as.html" style="color:#6366f1; font-weight:bold; text-decoration:none;">
+        Atomic Structure
+      </a>
+    </li>
+    <li>
+      <a href="cb.html" style="color:#6366f1; font-weight:bold; text-decoration:none;">
+        Chemical Bonding
+      </a>
+    </li>
+  </ul>
+</div>
 
-      <!-- Physics with subtopics -->
-      <div class="achievement">
-        <i class="fas fa-atom"></i>
-        <div class="title">Physics</div>
-        <div class="desc">10 lessons available</div>
-        <ul style="margin-top:10px; list-style:none; padding:0;">
-          <li>
-            <a href="gra.html" style="color:#6366f1; font-weight:bold; text-decoration:none;">
-              Gravitation
-            </a>
-          </li>
-        </ul>
-      </div>
+<!-- Physics with subtopics -->
+<div class="achievement">
+  <i class="fas fa-atom"></i>
+  <div class="title">Physics</div>
+  <div class="desc">10 lessons available</div>
+  <ul style="margin-top:10px; list-style:none; padding:0;">
+    <li>
+      <a href="gra.html" style="color:#6366f1; font-weight:bold; text-decoration:none;">
+        Gravitation
+      </a>
+    </li>
+    <li>
+      <a href="qp.html" style="color:#6366f1; font-weight:bold; text-decoration:none;">
+        Theory of Everything
+      </a>
+    </li>
+  </ul>
+</div>
 
-    </div> <!-- end achievements -->
-  </div> <!-- end dashboard-section -->
-</div> <!-- end courses -->
 
     <script>
         function showPage(pageId) {
